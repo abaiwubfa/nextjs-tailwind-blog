@@ -61,7 +61,7 @@ export async function getFileBySlug<T>(type: 'authors' | 'blog', slug: string | 
   const { code, frontmatter } = await bundleMDX({
     source,
     // mdx imports can be automatically source from the components directory
-    cwd: path.join(root, 'components'),
+    cwd: path.join(root, 'src', 'components'),
     xdmOptions(options, frontmatter) {
       // this is the recommended way to add custom remark/rehype plugins:
       // The syntax might look weird, but it protects you in case we add/remove
@@ -100,7 +100,8 @@ export async function getFileBySlug<T>(type: 'authors' | 'blog', slug: string | 
     mdxSource: code,
     toc,
     frontMatter: {
-      readingTime: readingTime(code),
+      readingTime: readingTime(source),
+      readingMinutes: Math.max(1, Math.ceil(readingTime(source).minutes)),
       slug: slug || null,
       fileName: fs.existsSync(mdxPath) ? `${slug}.mdx` : `${slug}.md`,
       ...frontmatter,
@@ -125,11 +126,13 @@ export async function getAllFilesFrontMatter(folder: 'blog') {
     }
     const source = fs.readFileSync(file, 'utf8')
     const matterFile = matter(source)
-    const frontmatter = matterFile.data as AuthorFrontMatter | PostFrontMatter
-    if ('draft' in frontmatter && frontmatter.draft !== true) {
+    const frontmatter = matterFile.data as PostFrontMatter
+    if (frontmatter.draft !== true) {
       allFrontMatter.push({
         ...frontmatter,
         slug: formatSlug(fileName),
+        fileName,
+        readingMinutes: Math.max(1, Math.ceil(readingTime(matterFile.content).minutes)),
         date: frontmatter.date ? new Date(frontmatter.date).toISOString() : null,
       })
     }

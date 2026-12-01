@@ -1,45 +1,61 @@
 import Link from '@/components/Link'
 import { PageSEO } from '@/components/SEO'
-import Tag from '@/components/Tag'
-import siteMetadata from '@/data/siteMetadata'
-import { getAllTags } from '@/lib/tags'
+import { getAllFilesFrontMatter } from '@/lib/mdx'
 import kebabCase from '@/lib/utils/kebabCase'
 import { GetStaticProps, InferGetStaticPropsType } from 'next'
 
-export const getStaticProps: GetStaticProps<{ tags: Record<string, number> }> = async () => {
-  const tags = await getAllTags('blog')
+interface TagEntry {
+  label: string
+  slug: string
+  count: number
+}
 
+export const getStaticProps: GetStaticProps<{ tags: TagEntry[] }> = async () => {
+  const posts = await getAllFilesFrontMatter('blog')
+  const bySlug = new Map<string, TagEntry>()
+  for (const post of posts) {
+    const postTags = new Map(post.tags.map((tag) => [kebabCase(tag), tag]))
+    for (const [slug, label] of postTags) {
+      const entry = bySlug.get(slug)
+      if (entry) entry.count += 1
+      else bySlug.set(slug, { slug, label, count: 1 })
+    }
+  }
+  const tags = [...bySlug.values()].sort(
+    (a, b) => b.count - a.count || a.label.localeCompare(b.label, 'zh-CN')
+  )
   return { props: { tags } }
 }
 
 export default function Tags({ tags }: InferGetStaticPropsType<typeof getStaticProps>) {
-  const sortedTags = Object.keys(tags).sort((a, b) => tags[b] - tags[a])
   return (
     <>
-      <PageSEO title={`标签 - ${siteMetadata.author}`} description="我的文章标签" />
-      <div className="flex flex-col items-start justify-start divide-y divide-gray-200 dark:divide-gray-700 md:mt-24 md:flex-row md:items-center md:justify-center md:space-x-6 md:divide-y-0">
-        <div className="space-x-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10 md:border-r-2 md:px-6 md:text-6xl md:leading-14">
-            标签
-          </h1>
-        </div>
-        <div className="flex max-w-lg flex-wrap">
-          {Object.keys(tags).length === 0 && 'No tags found.'}
-          {sortedTags.map((t) => {
-            return (
-              <div key={t} className="mt-2 mb-2 mr-5">
-                <Tag text={t} />
-                <Link
-                  href={`/tags/${kebabCase(t)}`}
-                  className="-ml-2 text-sm font-semibold uppercase text-gray-600 dark:text-gray-300"
-                >
-                  {` (${tags[t]})`}
+      <PageSEO
+        title="标签索引 · Quiet Notes"
+        description="按主题查阅 Quiet Notes 的技术分享和生活记录。"
+      />
+      <section className="qn-tags">
+        <header className="qn-index-head">
+          <h1>标签索引</h1>
+          <p>{tags.length} 个标签</p>
+        </header>
+        {tags.length > 0 ? (
+          <ul className="qn-tag-index">
+            {tags.map(({ slug, label, count }) => (
+              <li key={slug}>
+                <Link href={'/tags/' + slug}>
+                  <span>{label}</span>
+                  <small>{count} 篇</small>
                 </Link>
-              </div>
-            )
-          })}
-        </div>
-      </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>
+            还没有带标签的笔记。<Link href="/blog">浏览全部笔记</Link>
+          </p>
+        )}
+      </section>
     </>
   )
 }

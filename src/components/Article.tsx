@@ -1,63 +1,31 @@
-/* eslint-disable @next/next/no-img-element */
-import React from 'react'
-import Link from '@/components/Link'
-import Tag from '@/components/Tag'
-import formatDate from '@/lib/utils/formatDate'
+import Link from './Link'
+import { categoryOf, shortDate } from '@/lib/notes'
+import kebabCase from '@/lib/utils/kebabCase'
 import { PostFrontMatter } from 'types/PostFrontMatter'
 
-export default function Article({ slug, date, title, summary, tags, images }: PostFrontMatter) {
-  const src = Array.isArray(images) ? images[0] : images
+export default function Article(post: PostFrontMatter) {
+  const date = shortDate(post.date)
   return (
-    <li className="py-12">
+    <li className="archive-entry">
+      <time className="archive-date" dateTime={post.date} aria-label={date}>
+        {date.slice(5)}
+      </time>
       <article>
-        <div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-start xl:gap-5 xl:space-y-0">
-          <dl className="xl:col-span-1">
-            {src ? (
-              <dt className="mb-4">
-                <Link
-                  href={`/blog/${slug}`}
-                  className="block overflow-hidden rounded shadow-lg"
-                  title={title}
-                >
-                  <img
-                    alt={title}
-                    className="transform  object-cover duration-200 hover:scale-110"
-                    src={src}
-                  />
-                </Link>
-              </dt>
-            ) : null}
-            <dd className="sr-only">发布时间</dd>
-            <dd className="text-base font-medium leading-6 text-gray-500 dark:text-gray-400">
-              <time dateTime={date}>{formatDate(date)}</time>
-            </dd>
-          </dl>
-          <div className="space-y-4 xl:col-span-3">
-            <div className="space-y-4">
-              <div>
-                <h2 className="text-2xl font-bold leading-8 tracking-tight">
-                  <Link href={`/blog/${slug}`} className="text-gray-900 dark:text-gray-100">
-                    {title}
-                  </Link>
-                </h2>
-                <div className="mt-3 flex flex-wrap">
-                  {tags.map((tag) => (
-                    <Tag key={tag} text={tag} />
-                  ))}
-                </div>
-              </div>
-              <div className="prose max-w-none text-gray-500 dark:text-gray-400">{summary}</div>
-            </div>
-            <div className="text-base font-medium leading-6">
-              <Link
-                href={`/blog/${slug}`}
-                className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-                aria-label={`Read "${title}"`}
-              >
-                查看更多 &rarr;
-              </Link>
-            </div>
-          </div>
+        <header className="archive-entry-header">
+          <h3>
+            <Link href={'/blog/' + post.slug}>{post.title}</Link>
+          </h3>
+          <span className="archive-category">{categoryOf(post)}</span>
+        </header>
+        {post.summary && <p className="archive-summary">{post.summary}</p>}
+        <div className="archive-meta">
+          {post.demo && <span>示例笔记</span>}
+          <span>{post.readingMinutes || 1} 分钟阅读</span>
+          {post.tags.map((tag) => (
+            <Link key={tag} className="archive-tag" href={'/tags/' + kebabCase(tag)}>
+              #{tag}
+            </Link>
+          ))}
         </div>
       </article>
     </li>

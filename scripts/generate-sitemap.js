@@ -1,66 +1,44 @@
 const fs = require('fs')
 const globby = require('globby')
 const matter = require('gray-matter')
-const prettier = require('prettier')
 const siteMetadata = require('../data/siteMetadata')
 
 ;(async () => {
-  const prettierConfig = await prettier.resolveConfig('./.prettierrc.js')
   const pages = await globby([
-    'pages/*.js',
-    'pages/*.tsx',
-    'data/blog/**/*.mdx',
+    'src/pages/*.tsx',
+    '!src/pages/_*.tsx',
+    '!src/pages/404.tsx',
     'data/blog/**/*.md',
-    'public/tags/**/*.xml',
-    '!pages/_*.js',
-    '!pages/_*.tsx',
-    '!pages/api',
+    'data/blog/**/*.mdx',
+    'public/tags/**/feed.xml',
   ])
-
-  const sitemap = `
-        <?xml version="1.0" encoding="UTF-8"?>
-        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-            ${pages
-              .map((page) => {
-                // Exclude drafts from the sitemap
-                if (page.search('.md') >= 1 && fs.existsSync(page)) {
-                  const source = fs.readFileSync(page, 'utf8')
-                  const fm = matter(source)
-                  if (fm.data.draft) {
-                    return
-                  }
-                  if (fm.data.canonicalUrl) {
-                    return
-                  }
-                }
-                const path = page
-                  .replace('pages/', '/')
-                  .replace('data/blog', '/blog')
-                  .replace('public/', '/')
-                  .replace('.js', '')
-                  .replace('.tsx', '')
-                  .replace('.mdx', '')
-                  .replace('.md', '')
-                  .replace('/feed.xml', '')
-                const route = path === '/index' ? '' : path
-                if (page.search('pages/404.') > -1 || page.search(`pages/blog/[...slug].`) > -1) {
-                  return
-                }
-                return `
-                        <url>
-                            <loc>${siteMetadata.siteUrl}${route}</loc>
-                        </url>
-                    `
-              })
-              .join('')}
-        </urlset>
-    `
-
-  const formatted = prettier.format(sitemap, {
-    ...prettierConfig,
-    parser: 'html',
+  const urls = pages.flatMap((page) => {
+    if (page.startsWith('data/blog/')) {
+      const { data } = matter(fs.readFileSync(page, 'utf8'))
+      if (data.draft === true || data.canonicalUrl) return []
+      return ['/blog/' + page.replace('data/blog/', '').replace(/\.mdx?$/, '')]
+    }
+    if (page.startsWith('public/tags/'))
+      return [page.replace('public', '').replace('/feed.xml', '')]
+    const route = page.replace('src/pages', '').replace(/\.tsx$/, '')
+    return [route === '/index' ? '' : route]
   })
-
-  // eslint-disable-next-line no-sync
-  fs.writeFileSync('public/sitemap.xml', formatted)
-})()
+  const escape = (value) =>
+    value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  const sitemap =
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    [...new Set(urls)]
+      .map(
+        (route) => '  <url><loc>' + escape(encodeURI(siteMetadata.siteUrl + route)) + '</loc></url>'
+      )
+      .join('\n') +
+    '\n</urlset>\n'
+  fs.writeFileSync('public/sitemap.xml', sitemap)
+  fs.writeFileSync(
+    'public/robots.txt',
+    'User-agent: *\nAllow: /\n\nSitemap: ' + siteMetadata.siteUrl + '/sitemap.xml\n'
+  )
+})().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})

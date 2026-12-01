@@ -5,6 +5,9 @@ export type PostFrontMatter = {
   lastmod?: string
   draft?: boolean
   summary?: string
+  category?: string
+  demo?: boolean
+  readingMinutes?: number
   images?: string[]
   authors?: string[]
   layout?: string

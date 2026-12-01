@@ -1,0 +1,273 @@
+.archive {
+  color: var(--ink);
+  padding: clamp(2.5rem, 6vw, 5.5rem) 0 3.5rem;
+}
+
+.archive-header {
+  margin-bottom: 1.6rem;
+}
+
+.archive-breadcrumb {
+  display: inline-block;
+  margin-bottom: 1.1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.archive-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.archive-heading h1 {
+  font-family: Georgia, 'Songti SC', 'Noto Serif SC', SimSun, serif;
+  font-weight: 550;
+  font-size: clamp(2.05rem, 4vw, 3.45rem);
+  letter-spacing: -0.055em;
+  line-height: 1.22;
+}
+
+.archive-heading > span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.archive-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: 0.6rem 0;
+}
+
+.archive-filters {
+  display: flex;
+  gap: clamp(0.6rem, 2vw, 1.6rem);
+}
+
+.archive-filters button {
+  color: var(--muted);
+  padding: 0.55rem 0;
+  border: 0;
+  font-size: 0.9375rem;
+  background: none;
+  cursor: pointer;
+}
+
+.archive-filters button[aria-pressed='true'] {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.archive-filter-count {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  margin-left: 0.4em;
+  vertical-align: super;
+}
+
+.archive-search {
+  position: relative;
+  width: min(13rem, 100%);
+}
+
+.archive-search svg {
+  position: absolute;
+  width: 1.05rem;
+  height: 1.05rem;
+  left: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.archive-search input {
+  color: var(--ink);
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.47rem 0.6rem 0.47rem 2.15rem;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.archive-search input:focus-visible {
+  border-color: var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: 0;
+}
+
+.archive-search input::placeholder {
+  color: var(--muted);
+}
+
+.archive-status {
+  padding-top: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.archive-year-group {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: clamp(6rem, 14vw, 10rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-top: 2rem;
+}
+
+.archive-year {
+  font: 500 clamp(2.1rem, 4vw, 3.35rem) / 1 Georgia, serif;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.055em;
+}
+
+.archive-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archive-entry {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1.6rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.archive-entry:first-child {
+  padding-top: 0;
+}
+
+.archive-date {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 2.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.archive-entry-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.archive-entry h3 {
+  font-weight: 650;
+  font-size: clamp(1.1rem, 1.55vw, 1.35rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.archive-entry h3 a:hover,
+.archive-tag:hover,
+.archive-breadcrumb:hover {
+  color: var(--accent);
+}
+
+.archive-category {
+  white-space: nowrap;
+  color: var(--accent);
+  font-size: 0.8125rem;
+}
+
+.archive-summary {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 1rem;
+  margin: 0.55rem 0;
+  overflow-wrap: anywhere;
+}
+
+.archive-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.85rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.archive-meta a {
+  text-underline-offset: 0.25em;
+}
+.archive-meta a:hover {
+  text-decoration: underline;
+}
+
+.archive-empty {
+  padding: 3rem 0;
+}
+.archive-empty button {
+  margin-top: 1rem;
+}
+.archive-empty button,
+.archive-pagination a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.archive-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  color: var(--muted);
+  margin-top: 2rem;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 700px) {
+  .archive-year-group {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .archive-year {
+    font-size: 2.1rem;
+  }
+  .archive-entry {
+    gap: 0.9rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .archive-controls {
+    gap: 0.5rem;
+    padding: 0.65rem 0 0.85rem;
+  }
+  .archive-filters {
+    width: 100%;
+    gap: 1.25rem;
+  }
+  .archive-search {
+    width: 100%;
+  }
+  .archive-search input {
+    font-size: 1rem;
+  }
+  .archive-entry-header {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .archive-category {
+    font-size: 0.75rem;
+  }
+  .archive-entry {
+    grid-template-columns: 2.65rem minmax(0, 1fr);
+  }
+  .archive-meta {
+    gap: 0.25rem 0.65rem;
+  }
+}

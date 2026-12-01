@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: 
-Disallow: /bin/
-Sitemap: https://maqib.com/sitemap.xml
+Allow: /
+
+Sitemap: https://abaiwubfa.github.io/nextjs-tailwind-blog/sitemap.xml

@@ -1,28 +1,13 @@
-/* eslint-disable @next/next/no-img-element */
-import Link from '@/components/Link'
-import PageTitle from '@/components/PageTitle'
-import SectionContainer from '@/components/SectionContainer'
-import { BlogSEO } from '@/components/SEO'
-import Image from '@/components/Image'
-import Tag from '@/components/Tag'
-import siteMetadata from '@/data/siteMetadata'
-import Comments from '@/components/comments'
-import ScrollTopAndComment from '@/components/ScrollTopAndComment'
-import ProgressBar from '@/components/ProgressBar'
-import TOCInline from '@/components/TOCInline'
 import { ReactNode } from 'react'
+import Link from '@/components/Link'
+import { BlogSEO } from '@/components/SEO'
+import TOCInline from '@/components/TOCInline'
+import siteMetadata from '@/data/siteMetadata'
+import { categoryOf, shortDate } from '@/lib/notes'
+import kebabCase from '@/lib/utils/kebabCase'
 import { PostFrontMatter } from 'types/PostFrontMatter'
 import { AuthorFrontMatter } from 'types/AuthorFrontMatter'
 import { Toc } from 'types/Toc'
-
-const editUrl = (fileName) => `${siteMetadata.siteRepo}/blob/main/data/blog/${fileName}`
-
-const postDateTemplate: Intl.DateTimeFormatOptions = {
-  weekday: 'long',
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-}
 
 interface Props {
   toc: Toc
@@ -33,148 +18,78 @@ interface Props {
   children: ReactNode
 }
 
-export default function PostLayout(props: Props) {
-  const { frontMatter, authorDetails, next, prev, children } = props
-  const { slug, fileName, date, title, tags, images } = frontMatter
-  const src = Array.isArray(images) ? images[0] : images
-
+export default function PostLayout({
+  toc,
+  frontMatter,
+  authorDetails,
+  next,
+  prev,
+  children,
+}: Props) {
+  const { slug, title, date, summary, tags, demo, readingMinutes } = frontMatter
+  const showContents = toc?.some(({ depth }) => depth === 2 || depth === 3)
   return (
-    <SectionContainer>
+    <>
       <BlogSEO
-        url={`${siteMetadata.siteUrl}/blog/${slug}`}
+        url={siteMetadata.siteUrl + '/blog/' + slug}
         authorDetails={authorDetails}
         {...frontMatter}
       />
-      <ProgressBar />
-      <ScrollTopAndComment />
-      <article>
-        <div className="xl:divide-y xl:divide-gray-200 xl:dark:divide-gray-700">
-          <header className="pt-6 xl:pb-6">
-            <div className="space-y-1 text-center">
-              <dl className="space-y-10">
-                <div>
-                  <dt className="sr-only">Published on</dt>
-                  <dd className="text-base font-medium leading-6 text-gray-500 dark:text-gray-400">
-                    <time dateTime={date}>
-                      {new Date(date).toLocaleDateString(siteMetadata.locale, postDateTemplate)}
-                    </time>
-                  </dd>
-                </div>
-              </dl>
-              <div>
-                <PageTitle>{title}</PageTitle>
-              </div>
-            </div>
-          </header>
-          <div
-            className="divide-y divide-gray-200 pb-8 dark:divide-gray-700 xl:grid xl:grid-cols-4 xl:gap-x-6 xl:divide-y-0"
-            style={{ gridTemplateRows: 'auto 1fr' }}
-          >
-            <div className="">
-              <dl className="pt-6 pb-10 xl:border-b xl:border-gray-200 xl:pt-11 xl:dark:border-gray-700">
-                <dt className="sr-only">Authors</dt>
-                <dd>
-                  <ul className="flex justify-center space-x-8 sm:space-x-12 xl:block xl:space-x-0 xl:space-y-8">
-                    {authorDetails.map((author) => (
-                      <li className="flex items-center space-x-2" key={author.name}>
-                        {author.avatar && (
-                          <Image
-                            src={author.avatar}
-                            width="38px"
-                            height="38px"
-                            alt="avatar"
-                            className="h-10 w-10 rounded-full"
-                          />
-                        )}
-                        <dl className="whitespace-nowrap text-sm font-medium leading-5">
-                          <dt className="sr-only">作者</dt>
-                          <dd className="text-gray-900 dark:text-gray-100">{author.name}</dd>
-                        </dl>
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </dl>
-              <h2 className="pt-6 text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                目录
-              </h2>
-              <TOCInline asDisclosure={false} toc={props.toc} />
-            </div>
-            <div className="xl:col-span-3 xl:row-span-2 xl:pb-0">
-              {src ? (
-                <div className="mt-6">
-                  <img alt={title} className="w-full rounded object-cover shadow-lg" src={src} />
-                </div>
-              ) : null}
-              <div className="prose max-w-none break-words pt-10 pb-8 dark:prose-dark">
-                {children}
-              </div>
-              <div className="border-t border-gray-200 pt-6 pb-6 text-sm text-gray-700 dark:border-gray-700 dark:text-gray-300">
-                <div className="mb-3">
-                  <Image
-                    alt="runjs-cool"
-                    width={384}
-                    height={140}
-                    src={`/static/images/runjs-cool.webp`}
-                  />
-                </div>
-
-                <span>关注微信公众号，获取最新原创文章（首发）</span>
-                <Link href={editUrl(fileName)}>{'View on GitHub'}</Link>
-              </div>
-              <Comments frontMatter={frontMatter} />
-            </div>
-            <footer>
-              <div className="divide-gray-200 text-sm font-medium leading-5 dark:divide-gray-700 xl:col-start-1 xl:row-start-2 xl:divide-y">
-                {tags && (
-                  <div className="py-4 xl:py-8">
-                    <h2 className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                      标签
-                    </h2>
-                    <div className="mt-3 flex flex-wrap">
-                      {tags.map((tag) => (
-                        <Tag key={tag} text={tag} />
-                      ))}
-                    </div>
-                  </div>
-                )}
-                {(next || prev) && (
-                  <div className="flex justify-between py-4 xl:block xl:space-y-8 xl:py-8">
-                    {prev && (
-                      <div>
-                        <h2 className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                          上一篇 文章
-                        </h2>
-                        <div className="mt-3 text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">
-                          <Link href={`/blog/${prev.slug}`}>{prev.title}</Link>
-                        </div>
-                      </div>
-                    )}
-                    {next && (
-                      <div>
-                        <h2 className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                          下一篇 文章
-                        </h2>
-                        <div className="mt-3 text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">
-                          <Link href={`/blog/${next.slug}`}>{next.title}</Link>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-              <div className="pt-4 xl:pt-8">
-                <Link
-                  href="/blog"
-                  className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-                >
-                  &larr; 返回文章列表
-                </Link>
-              </div>
+      <article className="qn-article">
+        <header className="qn-article-head">
+          <div className="qn-article-trail">
+            <Link href="/blog">全部笔记</Link>
+            <span aria-hidden="true">/</span>
+            <span>{categoryOf(frontMatter)}</span>
+          </div>
+          <h1>{title}</h1>
+          {summary && <p className="qn-article-summary">{summary}</p>}
+          <div className="qn-article-credit">
+            <time dateTime={date}>{shortDate(date)}</time>
+            <span>{authorDetails.map((author) => author.name).join('、')}</span>
+            <span>{readingMinutes || 1} 分钟阅读</span>
+            {demo && <span className="qn-article-demo">示例笔记</span>}
+          </div>
+        </header>
+        <div className="qn-article-grid">
+          <div className="qn-article-main">
+            <div className="qn-text prose dark:prose-dark">{children}</div>
+            <footer className="qn-article-foot">
+              {tags?.length > 0 && (
+                <nav className="qn-article-tags" aria-label="文章标签">
+                  {tags.map((tag) => (
+                    <Link key={tag} href={'/tags/' + kebabCase(tag)}>
+                      #{tag}
+                    </Link>
+                  ))}
+                </nav>
+              )}
+              {(prev || next) && (
+                <nav className="qn-adjacent" aria-label="相邻笔记">
+                  {prev && (
+                    <Link href={'/blog/' + prev.slug}>
+                      <small>上一篇</small>
+                      {prev.title}
+                    </Link>
+                  )}
+                  {next && (
+                    <Link href={'/blog/' + next.slug}>
+                      <small>下一篇</small>
+                      {next.title}
+                    </Link>
+                  )}
+                </nav>
+              )}
             </footer>
           </div>
+          {showContents && (
+            <aside className="qn-contents" aria-label="文章目录">
+              <h2>本文目录</h2>
+              <TOCInline toc={toc} asDisclosure={false} fromHeading={2} toHeading={3} />
+            </aside>
+          )}
         </div>
       </article>
-    </SectionContainer>
+    </>
   )
 }

@@ -56,6 +56,9 @@ const securityHeaders = [
  * @type {import('next/dist/next-server/server/config').NextConfig}
  **/
 module.exports = withBundleAnalyzer({
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
+  trailingSlash: true,
+  experimental: { cpus: 2 },
   reactStrictMode: true,
   pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
   eslint: {
@@ -69,35 +72,8 @@ module.exports = withBundleAnalyzer({
       },
     ]
   },
-  async redirects() {
-    return [
-      {
-        source: '/blog/1',
-        destination: '/blog/Refactoring-my-blog-using-NextJS-and-TailwindCSS',
-        permanent: true,
-      },
-      {
-        source: '/blog/4',
-        destination: '/blog/Implement-a-vscode-translation-extension',
-        permanent: true,
-      },
-      {
-        source: '/blog/6',
-        destination: '/blog/how-to-deploy-a-dynamic-website-for-free',
-        permanent: true,
-      },
-    ]
-  },
-  typescript: {
-    // !! WARN !!
-    // Dangerously allow production builds to successfully complete even if
-    // your project has type errors.
-    // !! WARN !!
-    ignoreBuildErrors: true,
-  },
   images: {
     loader: 'custom',
-    loaderFile: './image-loader.js',
   },
   webpack: (config, { dev, isServer }) => {
     config.module.rules.push({

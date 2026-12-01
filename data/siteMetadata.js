@@ -1,79 +1,27 @@
 const siteMetadata = {
-  title: 'saladdays的技术博客',
-  author: 'saladdays',
-  headerTitle: '泊心小记',
-  description: '且并水村欹侧过，人间何处不巉岩',
-  language: 'en-us',
-  theme: 'system', // system, dark or light
-  siteUrl: 'https://maqib.cn',
-  siteRepo: 'https://github.com/maqi1520/nextjs-tailwind-blog',
-  siteLogo: '/static/images/logo.png',
-  image: '/static/images/avatar.png',
-  socialBanner: '/static/images/twitter-card.png',
-  email: 'maqi1520@163.com',
-  github: 'https://github.com/maqi1520',
-  juejin: 'https://juejin.cn/user/2189882895384093',
-  zhihu: 'https://www.zhihu.com/people/xiao-ma-15-3',
+  title: 'Quiet Notes',
+  author: 'abaiwubfa',
+  headerTitle: 'Quiet Notes',
+  description: '写点技术，也记些日常。关于学习、生活与细小发现的个人笔记。',
+  language: 'zh-CN',
   locale: 'zh-CN',
-  welcome: '嗨，你来了。这里是我的思想角落，存放着学习中的顿悟、生活里的微光，以及那些尚未成型的思绪。很高兴与你分享。',
-  analytics: {
-    //如果要使用分析提供程序，则必须将其添加到。
-    //`next.config.js`文件中的内容安全策略。
-    // 支持 plausible, simpleAnalytics, umami or googleAnalytics
-    plausibleDataDomain: '', // e.g. tailwind-nextjs-starter-blog.vercel.app
-    simpleAnalytics: false, // true or false
-    umamiWebsiteId: '', // e.g. 123e4567-e89b-12d3-a456-426614174000
-    googleAnalyticsId: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS, // e.g. UA-000000-2 or G-XXXXXXX
-  },
-  newsletter: {
-    // supports mailchimp, buttondown, convertkit, klaviyo
-    // Please add your .env file and modify it according to your selection
-    provider: '',
-  },
-  comment: {
-    // If you want to use a commenting system other than giscus you have to add it to the
-    // content security policy in the `next.config.js` file.
-    // Select a provider and use the environment variables associated to it
-    // https://vercel.com/docs/environment-variables
-    provider: '', // supported providers: giscus, utterances, disqus
-    giscusConfig: {
-      // Visit the link below, and follow the steps in the 'configuration' section
-      // https://giscus.app/
-      repo: process.env.NEXT_PUBLIC_GISCUS_REPO,
-      repositoryId: process.env.NEXT_PUBLIC_GISCUS_REPOSITORY_ID,
-      category: process.env.NEXT_PUBLIC_GISCUS_CATEGORY,
-      categoryId: process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID,
-      mapping: 'pathname', // supported options: pathname, url, title
-      reactions: '1', // Emoji reactions: 1 = enable / 0 = disable
-      // Send discussion metadata periodically to the parent window: 1 = enable / 0 = disable
-      metadata: '0',
-      // theme example: light, dark, dark_dimmed, dark_high_contrast
-      // transparent_dark, preferred_color_scheme, custom
-      theme: 'light',
-      // theme when dark mode
-      darkTheme: 'transparent_dark',
-      // If the theme option above is set to 'custom`
-      // please provide a link below to your custom theme css file.
-      // example: https://giscus.app/themes/custom_example.css
-      themeURL: '',
-    },
-    utterancesConfig: {
-      // Visit the link below, and follow the steps in the 'configuration' section
-      // https://utteranc.es/
-      repo: process.env.NEXT_PUBLIC_UTTERANCES_REPO,
-      issueTerm: '', // supported options: pathname, url, title
-      label: '', // label (optional): Comment 💬
-      // theme example: github-light, github-dark, preferred-color-scheme
-      // github-dark-orange, icy-dark, dark-blue, photon-dark, boxy-light
-      theme: '',
-      // theme when dark mode
-      darkTheme: '',
-    },
-    disqusConfig: {
-      // https://help.disqus.com/en/articles/1717111-what-s-a-shortname
-      shortname: process.env.NEXT_PUBLIC_DISQUS_SHORTNAME,
-    },
-  },
+  theme: 'light',
+  siteUrl: (
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://abaiwubfa.github.io/nextjs-tailwind-blog'
+  ).replace(/\/$/, ''),
+  siteRepo: 'https://github.com/abaiwubfa/nextjs-tailwind-blog',
+  siteLogo: '/static/quiet-notes.svg',
+  image: '/static/quiet-notes.svg',
+  socialBanner: '/static/quiet-notes-cover.svg',
+  email: '',
+  github: 'https://github.com/abaiwubfa',
+  twitter: '',
+  linkedin: '',
+  juejin: '',
+  zhihu: '',
+  analytics: {},
+  newsletter: { provider: '' },
+  comment: { provider: '' },
 }
 
 module.exports = siteMetadata
