@@ -2,6 +2,7 @@
   "name": "quiet-notes",
   "version": "1.5.1",
   "private": true,
+  "packageManager": "yarn@1.22.22",
   "scripts": {
     "start": "cross-env SOCKET=true node ./scripts/next-remote-watch.js ./data",
     "dev": "next dev",

@@ -1,3 +1,10 @@
+function defaultSiteUrl() {
+  const url = new URL(process.env.CF_PAGES_URL || 'http://localhost:3000')
+  // Pages build URLs can include a deployment ID before the project's public hostname.
+  const pagesHostname = url.hostname.match(/(?:^|\.)([^.]+\.pages\.dev)$/)
+  return pagesHostname ? 'https://' + pagesHostname[1] : url.origin
+}
+
 const siteMetadata = {
   title: 'Quiet Notes',
   author: 'abaiwubfa',
@@ -6,9 +13,7 @@ const siteMetadata = {
   language: 'zh-CN',
   locale: 'zh-CN',
   theme: 'light',
-  siteUrl: (
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://abaiwubfa.github.io/nextjs-tailwind-blog'
-  ).replace(/\/$/, ''),
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || defaultSiteUrl()).replace(/\/$/, ''),
   siteRepo: 'https://github.com/abaiwubfa/nextjs-tailwind-blog',
   siteLogo: '/static/quiet-notes.svg',
   image: '/static/quiet-notes.svg',

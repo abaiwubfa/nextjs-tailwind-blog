@@ -15,16 +15,26 @@ interface CommonSEOProps {
         url: string
       }[]
   twImage: string
+  canonicalUrl?: string
 }
 
-const CommonSEO = ({ title, description, ogType, ogImage, twImage }: CommonSEOProps) => {
+const CommonSEO = ({
+  title,
+  description,
+  ogType,
+  ogImage,
+  twImage,
+  canonicalUrl,
+}: CommonSEOProps) => {
   const router = useRouter()
+  const pageUrl = canonicalUrl || siteMetadata.siteUrl + router.asPath.split(/[?#]/)[0]
   return (
     <Head>
       <title>{title}</title>
       <meta name="robots" content="follow, index" />
       <meta name="description" content={description} />
-      <meta property="og:url" content={`${siteMetadata.siteUrl}${router.asPath}`} />
+      <link rel="canonical" href={pageUrl} />
+      <meta property="og:url" content={pageUrl} />
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content={siteMetadata.title} />
       <meta property="og:description" content={description} />
@@ -80,7 +90,9 @@ export const TagSEO = ({ title, description }: PageSEOProps) => {
           rel="alternate"
           type="application/rss+xml"
           title={`${description} - RSS feed`}
-          href={`${siteMetadata.siteUrl}${router.asPath}/feed.xml`}
+          href={`${siteMetadata.siteUrl}${router.asPath
+            .split(/[?#]/)[0]
+            .replace(/\/$/, '')}/feed.xml`}
         />
       </Head>
     </>
@@ -98,6 +110,7 @@ export const BlogSEO = ({
   summary,
   date,
   lastmod,
+  canonicalUrl,
   url,
   images = [],
 }: BlogSeoProps) => {
@@ -163,6 +176,7 @@ export const BlogSEO = ({
         title={title}
         description={summary}
         ogType="article"
+        canonicalUrl={canonicalUrl}
         ogImage={featuredImages}
         twImage={twImageUrl}
       />

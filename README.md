@@ -17,7 +17,7 @@ yarn build
 yarn export
 ```
 
-静态站点位于 `out/`。可部署到 GitHub Pages 或其他静态托管服务。
+静态站点位于 `out/`。
 
 ## 写一篇笔记
 
@@ -46,14 +46,20 @@ layout: PostLayout
 - 导航：`data/headerNavLinks.ts`
 - 视觉样式：`src/css/quiet-notes.css`
 
-## 部署
+## 部署到 Cloudflare Pages
 
-`.github/workflows/deploy.yml` 在 PR 中检查构建，在合并到 main 后部署 GitHub Pages。仓库的 Pages 来源需要设为 GitHub Actions。
+在 Cloudflare Pages 导入本仓库，保存以下构建设置。
 
-- `NEXT_PUBLIC_SITE_URL`：完整站点地址，用于 RSS 和分享信息。
-- `NEXT_PUBLIC_BASE_PATH`：站点挂载子目录。部署到项目型 GitHub Pages 时为 `/nextjs-tailwind-blog`；部署到根域名时留空。
+| 设置               | 值                          |
+| ------------------ | --------------------------- |
+| 生产分支           | `main`                      |
+| 框架预设           | `None`                      |
+| 根目录             | 仓库根目录                  |
+| 构建命令           | `yarn build && yarn export` |
+| 输出目录           | `out`                       |
+| 生产与预览环境变量 | `YARN_VERSION=1.22.22`      |
 
-GitHub Pages 工作流会自动设置这两个值。本地调试不用设置 base path。更换域名后，先更新站点地址，再重新构建。
+更新 `main` 后，Cloudflare 会自动发布。RSS、规范网址和站点地图自动使用项目的正式 `pages.dev` 域名。以后绑定自定义域名时，把 `NEXT_PUBLIC_SITE_URL` 设为该域名的完整 HTTPS 地址并重新构建。`NEXT_PUBLIC_BASE_PATH` 留空。
 
 ## 项目来源
 

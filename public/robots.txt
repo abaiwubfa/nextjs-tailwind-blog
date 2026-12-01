@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://abaiwubfa.github.io/nextjs-tailwind-blog/sitemap.xml
